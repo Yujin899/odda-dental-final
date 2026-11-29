@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odda Dental — built to be autoclaved, not replaced</title>
+<meta name="description" content="Odda Dental Series 01: surgical-grade instruments in one sealed case. Autoclavable at 134 °C, CE / FDA registered, 5-year warranty. Cash on delivery across Egypt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D5BFF'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0B0F;
+  --muted:#5C6472;
+  --line:#E7E9EE;
+  --soft:#F5F7FB;
+  --brand:#1D5BFF;
+  --brand-dark:#0F3ACB;
+  --radius:18px;
+  --wrap:1200px;
+  --font:'Assistant',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#fff;color:var(--ink);font-family:var(--font);
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.03;font-weight:800}
+p{margin:0}
+.container{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.eyebrow{
+  font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand);margin:0 0 14px
+}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 6px 24px rgba(10,11,15,.15)}
+
+/* ---------- header ---------- */
+.topbar{
+  background:var(--ink);color:#fff;font-size:12px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:9px 16px
+}
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)
+}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:baseline;gap:9px;margin-right:auto}
+.logo-ar{
+  font-family:'Cairo',var(--font);font-weight:900;font-size:26px;line-height:1;
+  letter-spacing:0;color:var(--ink)
+}
+.logo-en{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:26px;font-size:15px;font-weight:600;color:#31353D}
+.nav-links a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .15s,color .15s}
+.nav-links a:hover,.nav-links a:focus-visible{border-color:var(--brand);color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.link-quiet{font-size:14px;font-weight:600;color:var(--muted);padding:8px 10px;border-radius:10px}
+.link-quiet:hover{background:var(--soft);color:var(--ink)}
+.icon-btn{
+  width:40px;height:40px;display:grid;place-items:center;background:transparent;
+  border:1px solid var(--line);border-radius:12px;transition:background .15s,border-color .15s
+}
+.icon-btn:hover{background:var(--soft);border-color:#D6DAE3}
+.cart-btn{
+  display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;
+  border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700
+}
+.cart-btn:hover{background:#1B1E26}
+.cart-count{
+  background:#fff;color:var(--ink);border-radius:20px;min-width:20px;height:20px;
+  display:grid;place-items:center;font-size:12px;font-weight:800;padding:0 6px
+}
+/* search */
+.search-panel{
+  display:none;border-bottom:1px solid var(--line);background:#fff
+}
+.search-panel[data-open="true"]{display:block}
+.search-inner{display:flex;align-items:center;gap:14px;padding:16px 0}
+.search-inner input{
+  flex:1;border:1px solid var(--line);border-radius:12px;padding:13px 16px;
+  font:inherit;font-size:16px;outline:none;background:var(--soft)
+}
+.search-inner input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(29,91,255,.1)}
+.search-hint{font-size:13px;color:var(--muted);min-width:130px;text-align:right}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.1vw,68px)}
+.lede{margin-top:20px;font-size:18px;color:var(--muted);max-width:46ch}
+.lede strong{color:var(--ink);font-weight:800}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:15px 26px;
+  font-weight:700;font-size:16px;border:1px solid transparent;transition:transform .15s,background .15s,box-shadow .15s
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(29,91,255,.24)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#C9CFDA;background:var(--soft)}
+.spec-strip{
+  list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;
+  margin:26px 0 0;padding:0;max-width:520px;font-size:14px;font-weight:600;color:#2C313A
+}
+.spec-strip li{display:flex;align-items:center;gap:8px}
+.spec-strip svg{flex:none;color:var(--brand)}
+.hero-stage{position:relative;display:grid;place-items:center;min-height:440px;padding:20px 0}
+.watermark{
+  position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(120px,17vw,230px);
+  font-weight:800;letter-spacing:-.04em;color:#F0F2F7;user-select:none;z-index:0;pointer-events:none
+}
+.hero-stage img{
+  position:relative;z-index:1;max-height:495px;width:auto;
+  filter:drop-shadow(0 26px 40px rgba(10,11,15,.14));transition:opacity .25s ease,transform .25s ease
+}
+.hero-stage img.swapping{opacity:0;transform:translateY(8px)}
+.stage-caption{
+  position:relative;z-index:2;margin-top:18px;font-size:13.5px;color:var(--muted);
+  text-align:center;max-width:38ch;min-height:2.6em
+}
+.steps{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:26px auto 44px;
+  padding:6px;border:1px solid var(--line);border-radius:999px;background:#fff;width:max-content;max-width:100%
+}
+.step{
+  border:0;background:transparent;border-radius:999px;padding:11px 20px;font-size:14px;
+  font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px;transition:background .15s,color .15s
+}
+.step span{font-size:11px;font-weight:800;opacity:.6}
+.step[aria-selected="true"]{background:var(--ink);color:#fff}
+.step[aria-selected="true"] span{opacity:.65}
+
+/* ---------- proof band ---------- */
+.proof{background:var(--ink);color:#fff;padding:26px 0}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.proof-item{display:flex;gap:12px;align-items:flex-start}
+.proof-item svg{flex:none;margin-top:2px;color:#fff;opacity:.9}
+.proof-item b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.proof-item small{display:block;font-size:13px;color:#A9AFBC;margin-top:2px}
+
+/* ---------- sections ---------- */
+.section{padding:96px 0}
+.section.soft{background:var(--soft)}
+.section-head{max-width:640px;margin-bottom:46px}
+.section-head h2{font-size:clamp(30px,3.4vw,46px)}
+.section-head p{margin-top:16px;color:var(--muted);font-size:17px}
+
+/* inside */
+.inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.inside-media{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;
+  padding:28px;display:grid;place-items:center;min-height:420px;overflow:hidden
+}
+.inside-media img{max-height:420px;width:auto;filter:drop-shadow(0 20px 30px rgba(10,11,15,.12))}
+.feature-list{display:grid;gap:14px}
+.feature{
+  border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff;
+  display:flex;gap:16px;align-items:flex-start;transition:border-color .15s,transform .15s
+}
+.feature:hover{border-color:#CFD6E4;transform:translateY(-1px)}
+.feature-ico{
+  flex:none;width:38px;height:38px;border-radius:11px;background:rgba(29,91,255,.08);
+  color:var(--brand);display:grid;place-items:center
+}
+.feature b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.feature p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cat{
+  border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff;
+  display:flex;flex-direction:column;gap:10px;min-height:180px;position:relative;
+  transition:border-color .15s,box-shadow .15s,transform .15s
+}
+.cat:hover{border-color:#C7CEDB;box-shadow:0 16px 34px rgba(10,11,15,.07);transform:translateY(-2px)}
+.cat b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.cat p{font-size:14.5px;color:var(--muted);max-width:34ch}
+.cat .go{margin-top:auto;font-size:13px;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:6px}
+.cat[hidden]{display:none}
+.empty-note{display:none;color:var(--muted);font-size:15px;margin-top:20px}
+.empty-note[data-show="true"]{display:block}
+
+/* kits */
+.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kit{
+  border:1px solid var(--line);border-radius:22px;padding:26px;background:#fff;
+  display:flex;flex-direction:column;gap:14px;position:relative
+}
+.kit.featured{border-color:#BFD0FF;box-shadow:0 20px 50px rgba(29,91,255,.1)}
+.badge{
+  position:absolute;top:18px;right:18px;background:rgba(29,91,255,.09);color:var(--brand);
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px
+}
+.kit h3{font-size:22px}
+.kit .price{font-size:15px;color:var(--muted);font-weight:600}
+.kit .price b{font-size:26px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.kit ul{margin:0;padding-left:0;list-style:none;display:grid;gap:9px;font-size:14.5px;color:#2C313A}
+.kit li{display:flex;gap:9px;align-items:flex-start}
+.kit li svg{flex:none;color:var(--brand);margin-top:3px}
+.kit .kit-actions{margin-top:auto;display:flex;gap:10px;align-items:center}
+.kit .btn{width:100%;justify-content:center;padding:13px 20px;font-size:15px}
+.kit .btn-ghost{background:#fff}
+
+/* specs */
+.spec-table{border-top:1px solid var(--line)}
+.spec-row{
+  display:grid;grid-template-columns:260px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)
+}
+.spec-row dt{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.spec-row dd{margin:0;color:var(--muted);font-size:15.5px}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{border:1px solid var(--line);border-radius:16px;padding:4px 22px;background:#fff}
+details[open]{border-color:#CFD6E4}
+summary{
+  list-style:none;cursor:pointer;padding:18px 0;font-weight:700;font-size:16.5px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:400;color:var(--muted);line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 20px;color:var(--muted);font-size:15.5px;max-width:70ch}
+
+/* cta band */
+.cta-band{background:var(--ink);color:#fff;padding:80px 0;text-align:center;position:relative;overflow:hidden}
+.cta-band .watermark{color:rgba(255,255,255,.045);font-size:clamp(120px,20vw,280px)}
+.cta-band h2{font-size:clamp(32px,4.4vw,56px);position:relative;z-index:1}
+.cta-band p{margin:16px auto 0;max-width:52ch;color:#A9AFBC;position:relative;z-index:1}
+.cta-band .cta-row{justify-content:center;position:relative;z-index:1}
+.cta-band .btn-ghost{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+
+/* footer */
+.site-footer{padding:64px 0 40px;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.footer-grid h4{margin:0 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.footer-grid a{display:block;padding:5px 0;font-size:15px;color:#2C313A}
+.footer-grid a:hover{color:var(--brand)}
+.footer-note{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:80;
+  background:var(--ink);color:#fff;padding:13px 20px;border-radius:12px;font-size:14px;
+  font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw
+}
+.toast[data-show="true"]{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1040px){
+  .hero-grid{grid-template-columns:1fr;gap:8px}
+  .hero-stage{min-height:0;padding:8px 0 0}
+  .hero-stage img{max-height:380px}
+  .inside-grid{grid-template-columns:1fr;gap:34px}
+  .inside-media{min-height:320px}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .kit-grid{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:repeat(2,1fr);gap:18px 22px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .nav{height:64px;gap:12px}
+  .nav-links{display:none}
+  .logo-ar{font-size:23px}
+  .link-quiet{display:none}
+  .section{padding:64px 0}
+  .hero{padding-top:34px}
+  .lede{font-size:16.5px}
+  .spec-strip{gap:10px 14px;font-size:13px}
+  .steps{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:5px}
+  .step{padding:10px 14px;font-size:13px;white-space:nowrap}
+  .cat-grid{grid-template-columns:1fr}
+  .cat{min-height:0}
+  .spec-row{grid-template-columns:1fr;gap:6px;padding:16px 0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .cta-band{padding:60px 0}
+  .search-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">Free campus pickup · Cash on delivery across Egypt</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="#top" aria-label="Odda Dental home">
+      <span class="logo-ar" lang="ar" dir="rtl">عدّة</span>
+      <span class="logo-en">Odda</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#kits">Shop kits</a>
+      <a href="#inside">Inside the case</a>
+      <a href="#faq">Support</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="link-quiet" href="#track">Track order</a>
+      <button class="icon-btn" id="search-toggle" aria-label="Search the catalog" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="cart-btn" id="cart-btn">Cart <span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </div>
+  <div class="search-panel" id="search-panel">
+    <div class="container search-inner">
+      <input id="search-input" type="search" placeholder="Search categories: kits, handpieces, diagnostics…" aria-label="Search categories">
+      <span class="search-hint" id="search-hint">6 categories</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Odda Dental · Series 01</p>
+        <h1>Built to be autoclaved, not replaced.</h1>
+        <p class="lede">Surgical stainless steel instruments in one sealed, moulded case. Autoclavable at 134 °C, CE / FDA registered, 5-year warranty. Kits start at <strong>EGP 690</strong>, cash on delivery anywhere in Egypt.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#kits">Shop kits</a>
+          <a class="btn btn-ghost" href="#inside">See what's inside
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <ul class="spec-strip">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>100% autoclavable, 134&nbsp;°C</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>CE / FDA registered</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>5-year warranty</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Cash on delivery</li>
+        </ul>
+      </div>
+      <div class="hero-stage">
+        <span class="watermark" aria-hidden="true">ODDA</span>
+        <img id="stage-img" src="case-closed.png" alt="The Odda dental case, closed, blue lid over a black body with the Odda logo" width="950" height="610">
+        <p class="stage-caption" id="stage-caption">01 · The case. Impact-resistant shell, sealed against dust and moisture.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="steps" role="tablist" aria-label="Product tour">
+        <button class="step" role="tab" aria-selected="true" data-step="0"><span>01</span>Case</button>
+        <button class="step" role="tab" aria-selected="false" data-step="1"><span>02</span>Unbox</button>
+        <button class="step" role="tab" aria-selected="false" data-step="2"><span>03</span>Inside</button>
+        <button class="step" role="tab" aria-selected="false" data-step="3"><span>04</span>Shop</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Why buy from Odda">
+    <div class="container proof-grid">
+      <div class="proof-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 5c0 1.6-1.5 1.6-1.5 3.2M12 3.5c0 1.6-1.5 1.6-1.5 3.2M17 5c0 1.6-1.5 1.6-1.5 3.2"/><path d="M3.5 11h17v5.5a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4V11Z"/></svg>
+        <div><b>Autoclave safe</b><small>Full 134 °C cycles, no warping</small></div>
+      </div>
+      <div class="proof-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><b>CE / FDA registered</b><small>Documents with every kit</small></div>
+      </div>
+      <div class="proof-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><b>5-year warranty</b><small>Case and instruments, defects only</small></div>
+      </div>
+      <div class="proof-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13v9H3zM16 10h3l2 3v3h-5z"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
+        <div><b>Cash on delivery</b><small>Anywhere in Egypt, plus campus pickup</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inside">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Inside Odda Dental</p>
+        <h2>Balanced for every procedure.</h2>
+        <p>One case that covers diagnostics, restorative work and the faculty list, so you stop buying instruments one at a time.</p>
+      </div>
+      <div class="inside-grid">
+        <div class="inside-media">
+          <img src="case-tools.png" alt="The Odda case open with dental instruments, a handpiece and a mixing pad" width="950" height="730" loading="lazy">
+        </div>
+        <div class="feature-list">
+          <div class="feature">
+            <div class="feature-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18 18 4l2 2L6 20H4v-2Z"/></svg></div>
+            <div><b>Clinical-grade steel</b><p>Surgical stainless, hardened and passivated so edges stay sharp through repeated sterilisation.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M5 6h14M7 6l-3 7h6L7 6Zm10 0-3 7h6l-3-7Z"/></svg></div>
+            <div><b>100% autoclavable</b><p>Instruments, tray and shell all take standard 134 °C cycles. Nothing to strip out first.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-6 9 6-9 6-9-6Z"/><path d="M7 12v4c0 1.7 2.2 3 5 3s5-1.3 5-3v-4"/></svg></div>
+            <div><b>Faculty approved</b><p>Kit contents are checked against the Egyptian university list for your year before dispatch.</p></div>
+          </div>
+          <div class="feature">
+            <div class="feature-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16v12H4zM4 8l2-4h12l2 4"/><path d="M9 12h6"/></svg></div>
+            <div><b>Ready out of the box</b><p>Every instrument inspected, oiled where it needs it, and seated in its own moulded slot.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Shop by category</p>
+        <h2>Six categories. One standard.</h2>
+        <p>Start with a complete kit, or build up the parts you are missing.</p>
+      </div>
+      <div class="cat-grid" id="cat-grid">
+        <a class="cat" href="#kits" data-name="Complete kits"><b>Complete kits</b><p>The full faculty list in one case, for first and second year.</p><span class="go">Shop kits →</span></a>
+        <a class="cat" href="#kits" data-name="Handpieces"><b>Handpieces</b><p>Low and high speed, plus the maintenance oil and couplers.</p><span class="go">Shop handpieces →</span></a>
+        <a class="cat" href="#kits" data-name="Diagnostics"><b>Diagnostics</b><p>Mirrors, probes, tweezers and the diagnostic tray that holds them.</p><span class="go">Shop diagnostics →</span></a>
+        <a class="cat" href="#kits" data-name="Restoration"><b>Restoration</b><p>Excavators, condensers, carvers and composite instruments.</p><span class="go">Shop restoration →</span></a>
+        <a class="cat" href="#kits" data-name="Exam and trays"><b>Exam and trays</b><p>Moulded trays, dividers and case inserts sized to the Odda shell.</p><span class="go">Shop trays →</span></a>
+        <a class="cat" href="#kits" data-name="Student essentials"><b>Student essentials</b><p>The extras the list forgets: mixing pads, bibs, wedges, burs.</p><span class="go">Shop essentials →</span></a>
+      </div>
+      <p class="empty-note" id="empty-note">No category matches that. Try "kits", "trays" or "handpieces".</p>
+    </div>
+  </section>
+
+  <section class="section" id="kits">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The kits</p>
+        <h2>Pick the case that fits your year.</h2>
+        <p>Prices in EGP. Cash on delivery, or pick up free on campus.</p>
+      </div>
+      <div class="kit-grid">
+        <article class="kit featured">
+          <span class="badge">Faculty approved</span>
+          <h3>Student Kit</h3>
+          <p class="price">From <b>EGP 690</b></p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Diagnostic set: mirror, probe, tweezers</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Restorative hand instruments and mixing pad</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Moulded tray inside the sealed case</li>
+          </ul>
+          <div class="kit-actions"><button class="btn btn-primary add-kit" data-kit="Student Kit">Add to cart</button></div>
+        </article>
+        <article class="kit">
+          <h3>Clinic Kit</h3>
+          <p class="price">Ask for a quote</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Restorative and diagnostic set for two chairs</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Spare tray and dividers</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Monthly sharpening service</li>
+          </ul>
+          <div class="kit-actions"><button class="btn btn-ghost add-kit" data-kit="Clinic Kit">Ask for a quote</button></div>
+        </article>
+        <article class="kit">
+          <h3>Lab Kit</h3>
+          <p class="price">Ask for a quote</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Wax, plaster and finishing instruments</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Articulating and trimming tools</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>Deep tray for bulky pieces</li>
+          </ul>
+          <div class="kit-actions"><button class="btn btn-ghost add-kit" data-kit="Lab Kit">Ask for a quote</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="specs">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The details</p>
+        <h2>What you are actually buying.</h2>
+      </div>
+      <dl class="spec-table">
+        <div class="spec-row"><dt>Instruments</dt><dd>Surgical stainless steel, hardened and passivated. Contents follow the kit you choose.</dd></div>
+        <div class="spec-row"><dt>Case and tray</dt><dd>Impact-resistant polymer shell with a moulded instrument tray, dust and moisture sealed.</dd></div>
+        <div class="spec-row"><dt>Sterilisation</dt><dd>Fully autoclavable at 134 °C. No disassembly needed before a cycle.</dd></div>
+        <div class="spec-row"><dt>Certification</dt><dd>CE / FDA registered. Certificates travel with the kit.</dd></div>
+        <div class="spec-row"><dt>Warranty</dt><dd>5 years against manufacturing defects on the case and instruments.</dd></div>
+        <div class="spec-row"><dt>Delivery</dt><dd>Cash on delivery across Egypt, free campus pickup in Tanta and Cairo.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Support</p>
+        <h2>Questions students ask first.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Can the whole case go in the autoclave?</summary>
+          <p>Yes. The shell, the moulded tray and the instruments all take standard 134 °C cycles. Take the paper documents out of the lid pocket first.</p>
+        </details>
+        <details>
+          <summary>Does the kit match my university list?</summary>
+          <p>We check the contents against the Egyptian faculty list for your year before dispatch. Tell us your university and year when you order and we adjust the kit.</p>
+        </details>
+        <details>
+          <summary>What does the 5-year warranty cover?</summary>
+          <p>Manufacturing defects on the case and the instruments: cracked shell, broken hinges, loose handles. Wear parts such as blades and burs are not covered.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>Cash on delivery anywhere in Egypt, or free pickup on campus. No card needed and nothing to pay up front.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="track">
+    <span class="watermark" aria-hidden="true">ODDA</span>
+    <div class="container">
+      <h2>Built for your next lab.</h2>
+      <p>One case, one standard, delivered to your door. Kits start at EGP 690.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#kits">Shop Odda Dental</a>
+        <a class="btn btn-ghost" href="#faq">Talk to us first</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="Odda Dental home" style="margin:0 0 12px">
+          <span class="logo-ar" lang="ar" dir="rtl">عدّة</span>
+          <span class="logo-en">Odda</span>
+        </a>
+        <p style="color:var(--muted);font-size:14.5px;max-width:30ch">Dental instruments and kits for students, clinics and labs across Egypt.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#kits">Complete kits</a>
+        <a href="#categories">Categories</a>
+        <a href="#kits">Handpieces</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#faq">Warranty and returns</a>
+        <a href="#track">Track order</a>
+        <a href="#faq">Autoclave guide</a>
+      </div>
+      <div>
+        <h4>Odda</h4>
+        <a href="#inside">Inside the case</a>
+        <a href="#specs">Specifications</a>
+        <a href="#top">Series 01</a>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 Odda Dental. Prices in EGP.</span>
+      <span>Cash on delivery · Free campus pickup · CE / FDA registered</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // product tour
+  var steps = [
+    {img:'case-closed.png', alt:'The Odda dental case, closed', cap:'01 · The case. Impact-resistant shell, sealed against dust and moisture.'},
+    {img:'case-open.png', alt:'The Odda case open, lid raised', cap:'02 · Unbox. Two latches, one lid, instruments already seated in the tray.'},
+    {img:'case-tools.png', alt:'The Odda case open with dental instruments laid out', cap:'03 · Inside. Diagnostics, restorative and a handpiece in one moulded tray.'},
+    {img:'case-closed.png', alt:'The Odda dental case, closed', cap:'04 · Shop. Student, clinic and lab kits, from EGP 690, cash on delivery.'}
+  ];
+  var stage = document.getElementById('stage-img');
+  var cap = document.getElementById('stage-caption');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.step'));
+
+  function show(i){
+    var s = steps[i];
+    tabs.forEach(function(t, n){ t.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+    if (stage.getAttribute('src') === s.img){ cap.textContent = s.cap; return; }
+    stage.classList.add('swapping');
+    window.setTimeout(function(){
+      stage.setAttribute('src', s.img);
+      stage.setAttribute('alt', s.alt);
+      cap.textContent = s.cap;
+      stage.classList.remove('swapping');
+    }, 160);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(Number(t.dataset.step)); });
+  });
+  // swap to "Inside" when the section scrolls into view, back to "Case" at the top
+  if ('IntersectionObserver' in window){
+    var hero = document.getElementById('top');
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (!e.isIntersecting) show(2); });
+    }, {threshold: 0.15}).observe(hero);
+  }
+
+  // search filters categories
+  var toggle = document.getElementById('search-toggle');
+  var panel = document.getElementById('search-panel');
+  var input = document.getElementById('search-input');
+  var hint = document.getElementById('search-hint');
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  var empty = document.getElementById('empty-note');
+
+  toggle.addEventListener('click', function(){
+    var open = panel.getAttribute('data-open') === 'true';
+    panel.setAttribute('data-open', open ? 'false' : 'true');
+    toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    if (!open) input.focus();
+  });
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    cats.forEach(function(c){
+      var hit = !q || c.dataset.name.toLowerCase().indexOf(q) > -1;
+      c.hidden = !hit;
+      if (hit) shown++;
+    });
+    hint.textContent = q ? shown + ' of ' + cats.length + ' categories' : cats.length + ' categories';
+    empty.setAttribute('data-show', shown === 0 ? 'true' : 'false');
+  });
+
+  // cart (demo, no checkout yet)
+  var count = 0;
+  var cartCount = document.getElementById('cart-count');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function say(msg){
+    toast.textContent = msg;
+    toast.setAttribute('data-show', 'true');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toast.removeAttribute('data-show'); }, 2600);
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.add-kit')).forEach(function(b){
+    b.addEventListener('click', function(){
+      count++;
+      cartCount.textContent = count;
+      say(b.dataset.kit + ' added. Cart and checkout are not connected in this preview.');
+    });
+  });
+  document.getElementById('cart-btn').addEventListener('click', function(){
+    say(count ? count + ' item' + (count > 1 ? 's' : '') + ' in the cart. Checkout is not connected in this preview.' : 'Cart is empty. Checkout is not connected in this preview.');
+  });
+})();
+</script>
+</body>
+</html>
